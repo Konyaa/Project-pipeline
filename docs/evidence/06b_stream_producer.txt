@@ -1,0 +1,9 @@
+terkirim 20 pesan
+terkirim 40 pesan
+terkirim 60 pesan
+terkirim 80 pesan
+terkirim 100 pesan
+terkirim 120 pesan
+terkirim 140 pesan
+terkirim 160 pesan
+selesai, total terkirim: 160

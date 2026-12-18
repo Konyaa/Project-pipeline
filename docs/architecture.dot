@@ -1,0 +1,42 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.35; ranksep=0.55; compound=true;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#FFFFFF", color="#555555"];
+  edge [fontname="Helvetica", fontsize=9, color="#444444"];
+
+  subgraph cluster_src { label="1. DATA SOURCES"; style="rounded,filled"; fillcolor="#EEF3FB"; color="#9BB3D9";
+    gen   [label="Data generator\nscripts/seed_data.py"];
+    api   [label="REST API sumber (FastAPI)\nberhalaman + Bearer token\n:8000"];
+    srcdb [label="source.db", shape=cylinder, fillcolor="#DDE7F7"];
+    meta  [label="metadata.db\nrooms, devices", shape=cylinder, fillcolor="#DDE7F7"];
+    sim   [label="Simulator sensor\n(producer MQTT)"];
+    gen -> srcdb; gen -> meta; srcdb -> api;
+  }
+  subgraph cluster_ing { label="2. INGESTION"; style="rounded,filled"; fillcolor="#EAF6EC"; color="#9CCBA3";
+    fetch [label="Batch fetch\n(requests, retry 1s/2s/4s)"];
+    mq    [label="MQTT broker\nMosquitto :1883\n(user/password)"];
+  }
+  subgraph cluster_proc { label="3. PROCESSING"; style="rounded,filled"; fillcolor="#FFF6E5"; color="#E3C27A";
+    etl [label="Batch ETL\ndedup > validasi > join metadata\n> upsert (idempoten)"];
+    str [label="Stream processor (consumer)\nvalidasi > dedup > tumbling\nwindow 60 s"];
+  }
+  subgraph cluster_sto { label="4. STORAGE (SQLite WAL - warehouse.db)"; style="rounded,filled"; fillcolor="#F4ECFA"; color="#B99AD6";
+    raw  [label="RAW\nraw_staging\nraw_stream", shape=cylinder, fillcolor="#E6D7F3"];
+    prc  [label="PROCESSED\nclean_readings\nclean_stream\nstream_agg", shape=cylinder, fillcolor="#E6D7F3"];
+    ops  [label="QUALITY / OPS\nquarantine, audit_log\nrun_metrics, stream_metrics", shape=cylinder, fillcolor="#E6D7F3"];
+  }
+  subgraph cluster_srv { label="5. SERVING & VISUALIZATION"; style="rounded,filled"; fillcolor="#FDECEC"; color="#E0A0A0";
+    dash [label="Dashboard Streamlit :8501\n(koneksi read-only)"];
+    rest [label="REST API serving :8001\nheader X-API-Key"];
+  }
+  orch [label="Workflow orchestration - Prefect\nextract_api > transform_load > quality_gate > build_report\ncron */5 menit | retry | status | notifikasi gagal (alerts.log/Telegram)\nUI :4200", fillcolor="#FFFFC8"];
+
+  api -> fetch [label="HTTP GET /readings"];
+  sim -> mq [label="publish QoS1"];
+  fetch -> raw; mq -> str [label="subscribe"];
+  raw -> etl [style=dashed]; fetch -> etl [label="run_id"];
+  meta -> etl; meta -> str;
+  etl -> prc; etl -> ops; str -> raw; str -> prc; str -> ops;
+  prc -> dash; ops -> dash; prc -> rest; ops -> rest;
+  orch -> fetch [style=dotted, constraint=false];
+  orch -> etl [style=dotted, constraint=false];
+}

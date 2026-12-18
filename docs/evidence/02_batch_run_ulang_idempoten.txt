@@ -1,0 +1,62 @@
+[INFO   ] RUN_START    run 5e2d9724, mode=ok
+[INFO   ] FETCH        22 halaman berisi (1055)
+[INFO   ] RECONCILE    raw=1055 baru_valid=0 karantina=0 duplikat=50 sudah_ada=1005 -> OK
+[INFO   ] RUN_END      status=SUCCESS (1055)
+
+=== LAPORAN RATA-RATA SUHU PER RUANG (10 baris) ===
+room_id | room_name | n | rata_rata
+R101 | Ruang R101 | 64 | 26.99
+R102 | Ruang R102 | 81 | 27.68
+R103 | Ruang R103 | 44 | 23.4
+R104 | Ruang R104 | 74 | 27.39
+R105 | Ruang R105 | 73 | 26.8
+R106 | Ruang R106 | 77 | 22.13
+R107 | Ruang R107 | 39 | 24.02
+R108 | Ruang R108 | 137 | 26.7
+R109 | Ruang R109 | 143 | 23.88
+R110 | Ruang R110 | 82 | 28.55
+
+=== RINGKASAN KARANTINA (8 baris) ===
+reason_code | jumlah
+CONFLICT | 5
+INACTIVE_DEVICE | 84
+TEMP_MISSING | 19
+TEMP_NOT_NUMBER | 15
+TEMP_OUT_OF_RANGE | 20
+TIMESTAMP_FUTURE | 12
+TIMESTAMP_INVALID | 9
+UNREGISTERED_DEVICE | 27
+
+=== SEBELUM vs SESUDAH (1 baris) ===
+raw_rows | unik | clean_rows | karantina
+2110 | 1000 | 814 | 191
+
+=== METRIK RUN (2 baris) ===
+run_id | status | duration_s | rows_raw | throughput_rps
+5e2d9724 | SUCCESS | 0.091 | 1055 | 11568.7
+94d889d1 | SUCCESS | 0.191 | 1055 | 5519.0
+
+=== VERIFIKASI vs KUNCI JAWABAN (expected.json) ===
+FAIL  jumlah baris mentah: harapan=1055 hasil=2110
+PASS  jumlah data valid: harapan=814 hasil=814
+PASS  jumlah duplikat: harapan=50 hasil=50
+PASS  karantina CONFLICT: harapan=5 hasil=5
+PASS  karantina INACTIVE_DEVICE: harapan=84 hasil=84
+PASS  karantina TEMP_MISSING: harapan=19 hasil=19
+PASS  karantina TEMP_NOT_NUMBER: harapan=15 hasil=15
+PASS  karantina TEMP_OUT_OF_RANGE: harapan=20 hasil=20
+PASS  karantina TIMESTAMP_FUTURE: harapan=12 hasil=12
+PASS  karantina TIMESTAMP_INVALID: harapan=9 hasil=9
+PASS  karantina UNREGISTERED_DEVICE: harapan=27 hasil=27
+PASS  R101 n / rata-rata: harapan=64 / 26.99 hasil=64 / 26.99
+PASS  R102 n / rata-rata: harapan=81 / 27.68 hasil=81 / 27.68
+PASS  R103 n / rata-rata: harapan=44 / 23.4 hasil=44 / 23.4
+PASS  R104 n / rata-rata: harapan=74 / 27.39 hasil=74 / 27.39
+PASS  R105 n / rata-rata: harapan=73 / 26.8 hasil=73 / 26.8
+PASS  R106 n / rata-rata: harapan=77 / 22.13 hasil=77 / 22.13
+PASS  R107 n / rata-rata: harapan=39 / 24.02 hasil=39 / 24.02
+PASS  R108 n / rata-rata: harapan=137 / 26.7 hasil=137 / 26.7
+PASS  R109 n / rata-rata: harapan=143 / 23.88 hasil=143 / 23.88
+PASS  R110 n / rata-rata: harapan=82 / 28.55 hasil=82 / 28.55
+
+1 PEMERIKSAAN GAGAL (21 pemeriksaan)

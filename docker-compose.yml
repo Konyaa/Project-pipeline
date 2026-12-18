@@ -1,0 +1,97 @@
+# Seluruh pipeline: docker compose up --build
+# Pastikan file .env sudah dibuat dari .env.example
+x-app: &app
+  build: .
+  image: pid-pipeline:latest
+  env_file: .env
+  environment:
+    DATA_DIR: /data
+    API_BASE_URL: http://api:8000
+    MQTT_HOST: mosquitto
+    PREFECT_API_URL: http://prefect-server:4200/api
+    PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+  volumes:
+    - pipeline-data:/data
+  networks: [pipeline-net]
+
+services:
+  seed:                       # 1) bangkitkan data sintetis (satu kali jalan)
+    <<: *app
+    command: python scripts/seed_data.py 10 1000 42
+    restart: "no"
+
+  api:                        # sumber data: REST API berhalaman bertoken
+    <<: *app
+    command: uvicorn src.api.server:app --host 0.0.0.0 --port 8000
+    depends_on:
+      seed: {condition: service_completed_successfully}
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      retries: 10
+
+  mosquitto:                  # message broker MQTT dengan autentikasi user/password
+    image: eclipse-mosquitto:2.0.18
+    env_file: .env
+    command: >
+      sh -c "mosquitto_passwd -b -c /mosquitto/config/passwd \"$$MQTT_USER\" \"$$MQTT_PASSWORD\" &&
+             chown mosquitto:mosquitto /mosquitto/config/passwd && chmod 0700 /mosquitto/config/passwd &&
+             exec mosquitto -c /mosquitto/config/mosquitto.conf"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports: ["1883:1883"]
+    networks: [pipeline-net]
+
+  prefect-server:             # UI orkestrasi: http://localhost:4200
+    <<: *app
+    command: prefect server start --host 0.0.0.0
+    environment:
+      PREFECT_SERVER_API_HOST: 0.0.0.0
+      PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+      PREFECT_UI_API_URL: http://localhost:4200/api
+    ports: ["4200:4200"]
+
+  worker:                     # menjalankan flow batch terjadwal (cron) lewat Prefect
+    <<: *app
+    command: sh -c "sleep 20 && python -m src.orchestration.serve"
+    environment:
+      DATA_DIR: /data
+      API_BASE_URL: http://api:8000
+      PREFECT_API_URL: http://prefect-server:4200/api
+      BATCH_CRON: "*/5 * * * *"
+    depends_on:
+      api: {condition: service_healthy}
+      prefect-server: {condition: service_started}
+
+  consumer:                   # stream: MQTT -> validasi -> window -> warehouse
+    <<: *app
+    command: python -m src.stream.consumer
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+      mosquitto: {condition: service_started}
+
+  producer:                   # simulator sensor
+    <<: *app
+    command: python -m src.stream.producer
+    restart: unless-stopped
+    depends_on: [mosquitto, consumer]
+
+  dashboard:                  # visualisasi: http://localhost:8501
+    <<: *app
+    command: streamlit run src/serving/dashboard.py --server.port 8501 --server.address 0.0.0.0
+    ports: ["8501:8501"]
+    depends_on: [consumer]
+
+  serving-api:                # REST API serving (X-API-Key): http://localhost:8001/docs
+    <<: *app
+    command: uvicorn src.serving.api:app --host 0.0.0.0 --port 8001
+    ports: ["8001:8001"]
+    depends_on: [consumer]
+
+volumes:
+  pipeline-data:
+
+networks:
+  pipeline-net:

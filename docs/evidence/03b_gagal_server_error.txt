@@ -1,0 +1,8 @@
+[INFO   ] RUN_START    run ad89eab9, mode=server_error
+[WARNING] FETCH        gagal hal 1 (server error 500), retry 1/3
+[WARNING] FETCH        gagal hal 1 (server error 500), retry 2/3
+[WARNING] FETCH        gagal hal 1 (server error 500), retry 3/3
+[ERROR  ] FETCH        gagal hal 1 setelah 3x retry: server error 500
+[ERROR  ] RUN_END      status=FAILED
+
+RUN GAGAL (lihat audit_log). Data valid sebelumnya tidak berubah.

@@ -1,0 +1,13 @@
+03:04:58.265 | INFO    | Flow run 'amethyst-ara' - Beginning flow run 'amethyst-ara' for flow 'batch-suhu-ruang'
+03:04:58.273 | INFO    | Flow run 'amethyst-ara' - View at http://127.0.0.1:4200/runs/flow-run/10e614cd-abac-4a17-ab4d-cb6249f2b83a
+03:04:58.321 | INFO    | Flow run 'amethyst-ara' - [INFO   ] RUN_START    run ecb82da1, mode=ok
+03:04:58.446 | INFO    | Task run 'extract_api-db3' - [INFO   ] FETCH        22 halaman berisi (1055)
+03:04:58.452 | INFO    | Task run 'extract_api-db3' - Finished in state Completed()
+03:04:58.618 | INFO    | Task run 'transform_load-ad2' - [INFO   ] RECONCILE    raw=1055 baru_valid=814 karantina=191 duplikat=50 sudah_ada=0 -> OK
+03:04:58.621 | INFO    | Task run 'transform_load-ad2' - Finished in state Completed()
+03:04:58.632 | INFO    | Task run 'quality_gate-c88' - Finished in state Completed()
+03:04:58.649 | INFO    | Task run 'build_report-695' - Finished in state Completed()
+03:04:58.652 | INFO    | Flow run 'amethyst-ara' - [INFO   ] RUN_END      status=SUCCESS (1055)
+03:04:58.655 | INFO    | Flow run 'amethyst-ara' - run ecb82da1 sukses: {'raw': 1055, 'new_clean': 814, 'quarantined': 191, 'dup': 50, 'existing': 0, 'reconciled': True}
+03:04:58.697 | INFO    | Flow run 'amethyst-ara' - Finished in state Completed()
+{'run_id': 'ecb82da1', 'stats': {'raw': 1055, 'new_clean': 814, 'quarantined': 191, 'dup': 50, 'existing': 0, 'reconciled': True}, 'rooms': 10}

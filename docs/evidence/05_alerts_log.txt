@@ -1,0 +1,2 @@
+2026-12-03T03:05:18 ALERT run=43b6b01e batch-suhu-ruang GAGAL: FetchError: ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=2
+2026-12-03T03:05:20 ALERT run=4ea60c02 batch-suhu-ruang GAGAL: AuthError: 401

@@ -1,0 +1,84 @@
+03:05:20.336 | INFO    | Flow run 'adventurous-rhino' - Beginning flow run 'adventurous-rhino' for flow 'batch-suhu-ruang'
+03:05:20.349 | INFO    | Flow run 'adventurous-rhino' - View at http://127.0.0.1:4200/runs/flow-run/f68e9ea6-35e8-4e42-a3fd-34e292c11d06
+03:05:20.357 | INFO    | Flow run 'adventurous-rhino' - [INFO   ] RUN_START    run 4ea60c02, mode=ok
+03:05:20.399 | INFO    | Task run 'extract_api-11c' - [ERROR  ] AUTH         AUTH_FAILED (401/403), tidak di-retry
+03:05:20.403 | ERROR   | Task run 'extract_api-11c' - Finished in state Failed('Task run encountered an exception AuthError: 401')
+03:05:20.409 | INFO    | Flow run 'adventurous-rhino' - [ERROR  ] RUN_END      status=FAILED
+03:05:20.409 | INFO    | Flow run 'adventurous-rhino' - 2026-12-03T03:05:20 ALERT run=4ea60c02 batch-suhu-ruang GAGAL: AuthError: 401
+03:05:20.410 | ERROR   | Flow run 'adventurous-rhino' - Encountered exception during execution: AuthError('401')
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/prefect/flow_engine.py", line 1449, in run_context
+    yield self
+  File "/usr/local/lib/python3.12/dist-packages/prefect/flow_engine.py", line 2337, in run_flow_sync
+    engine.call_flow_fn()
+  File "/usr/local/lib/python3.12/dist-packages/prefect/flow_engine.py", line 1471, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/pid-pipeline/src/orchestration/flows.py", line 63, in batch_flow
+    n = extract_task(run_id, mode, token)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/task_engine.py", line 2046, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/task_engine.py", line 1780, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/task_engine.py", line 636, in result
+    raise self._raised
+  File "/home/claude/pid-pipeline/src/orchestration/flows.py", line 17, in _retry_unless_auth
+    state.result()
+  File "/usr/local/lib/python3.12/dist-packages/prefect/_internal/compatibility/async_dispatch.py", line 94, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/client/schemas/objects.py", line 394, in result
+    return run_coro_as_sync(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/utilities/asyncutils/__init__.py", line 207, in run_coro_as_sync
+    return call.result()
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/_internal/concurrency/calls.py", line 365, in result
+    return self.future.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/_internal/concurrency/calls.py", line 192, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.12/dist-packages/prefect/_internal/concurrency/calls.py", line 441, in _run_async
+    result = await coro
+             ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/utilities/asyncutils/__init__.py", line 188, in coroutine_wrapper
+    return await task
+           ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/states.py", line 89, in get_state_result
+    return await _get_state_result(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/states.py", line 161, in _get_state_result
+    raise await aget_state_exception(state)
+  File "/usr/local/lib/python3.12/dist-packages/prefect/task_engine.py", line 1072, in run_context
+    yield self
+  File "/usr/local/lib/python3.12/dist-packages/prefect/task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+  File "/usr/local/lib/python3.12/dist-packages/prefect/task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/pid-pipeline/src/orchestration/flows.py", line 28, in extract_task
+    n = etl.extract(db, run_id, token, mode, retries=0)      # retry ditangani Prefect
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/pid-pipeline/src/batch/etl_batch.py", line 76, in extract
+    data = call_api(page, token, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/pid-pipeline/src/batch/etl_batch.py", line 38, in call_api
+    raise AuthError(str(r.status_code))
+src.batch.etl_batch.AuthError: 401
+03:05:20.453 | INFO    | Flow run 'adventurous-rhino' - Finished in state Failed('Flow run encountered an exception: AuthError: 401')
+03:05:20.461 | WARNING | EventsWorker - Still processing items: 4 items remaining...

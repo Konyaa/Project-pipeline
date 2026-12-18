@@ -1,0 +1,8 @@
+[INFO   ] RUN_START    run a5d4e36e, mode=timeout
+[WARNING] FETCH        gagal hal 1 (ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=2), retry 1/3
+[WARNING] FETCH        gagal hal 1 (ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=2), retry 2/3
+[WARNING] FETCH        gagal hal 1 (ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=2), retry 3/3
+[ERROR  ] FETCH        gagal hal 1 setelah 3x retry: ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=2
+[ERROR  ] RUN_END      status=FAILED
+
+RUN GAGAL (lihat audit_log). Data valid sebelumnya tidak berubah.

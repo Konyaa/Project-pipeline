@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.db
+data/*.db-*
+data/*.log
+data/expected.json
+data/perf_results.json
+.prefect/

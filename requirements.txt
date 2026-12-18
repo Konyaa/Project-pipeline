@@ -1,0 +1,10 @@
+fastapi==0.165.0
+uvicorn==0.55.0
+requests==2.34.2
+paho-mqtt==2.2.0
+prefect==3.9.6
+streamlit==1.68.0
+pandas==3.0.6
+python-dotenv==1.2.4
+pytest==9.2.0
+httpx==0.29.0

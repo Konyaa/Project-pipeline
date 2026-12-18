@@ -1,0 +1,13 @@
+03:05:00.433 | INFO    | Flow run 'yellow-hedgehog' - Beginning flow run 'yellow-hedgehog' for flow 'batch-suhu-ruang'
+03:05:00.445 | INFO    | Flow run 'yellow-hedgehog' - View at http://127.0.0.1:4200/runs/flow-run/5b40c047-de25-44e0-9bee-64453c9ea832
+03:05:00.453 | INFO    | Flow run 'yellow-hedgehog' - [INFO   ] RUN_START    run a193bef5, mode=ok
+03:05:00.637 | INFO    | Task run 'extract_api-18d' - [INFO   ] FETCH        22 halaman berisi (1055)
+03:05:00.640 | INFO    | Task run 'extract_api-18d' - Finished in state Completed()
+03:05:00.783 | INFO    | Task run 'transform_load-c64' - [INFO   ] RECONCILE    raw=1055 baru_valid=0 karantina=0 duplikat=50 sudah_ada=1005 -> OK
+03:05:00.789 | INFO    | Task run 'transform_load-c64' - Finished in state Completed()
+03:05:00.799 | INFO    | Task run 'quality_gate-98e' - Finished in state Completed()
+03:05:00.817 | INFO    | Task run 'build_report-40e' - Finished in state Completed()
+03:05:00.823 | INFO    | Flow run 'yellow-hedgehog' - [INFO   ] RUN_END      status=SUCCESS (1055)
+03:05:00.824 | INFO    | Flow run 'yellow-hedgehog' - run a193bef5 sukses: {'raw': 1055, 'new_clean': 0, 'quarantined': 0, 'dup': 50, 'existing': 1005, 'reconciled': True}
+03:05:01.103 | INFO    | Flow run 'yellow-hedgehog' - Finished in state Completed()
+{'run_id': 'a193bef5', 'stats': {'raw': 1055, 'new_clean': 0, 'quarantined': 0, 'dup': 50, 'existing': 1005, 'reconciled': True}, 'rooms': 10}

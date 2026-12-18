@@ -1,0 +1,12 @@
+[INFO   ] STREAM       terhubung, subscribe suhu/readings
+[stream] events=10 valid=10 karantina=0 duplikat=0
+[stream] events=17 valid=14 karantina=3 duplikat=0
+[stream] events=17 valid=13 karantina=3 duplikat=1
+[stream] events=16 valid=12 karantina=3 duplikat=1
+[stream] events=17 valid=13 karantina=3 duplikat=1
+[stream] events=16 valid=15 karantina=1 duplikat=0
+[stream] events=17 valid=16 karantina=1 duplikat=0
+[stream] events=16 valid=11 karantina=3 duplikat=2
+[stream] events=17 valid=12 karantina=3 duplikat=2
+[stream] events=16 valid=14 karantina=2 duplikat=0
+[stream] events=1 valid=0 karantina=0 duplikat=1

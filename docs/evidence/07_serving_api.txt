@@ -1,0 +1,15 @@
+$ curl localhost:8001/rooms/average   (tanpa kunci)
+{"detail":"API key tidak valid"}
+HTTP 401
+
+$ curl -H "X-API-Key: <salah>" localhost:8001/rooms/average
+{"detail":"API key tidak valid"}
+HTTP 401
+
+$ curl -H "X-API-Key: <benar>" localhost:8001/rooms/average
+[{"room_id":"R101","n":64,"avg_temp":26.99},{"room_id":"R102","n":81,"avg_temp":27.68},{"room_id":"R103","n":44,"avg_temp":23.4},{"room_id":"R104","n":74,"avg_temp":27.39},{"room_id":"R105","n":73,"avg_temp":26.8},{"room_id":"R106","n":77,"avg_temp":22.13},{"room_id":"R107","n":39,"avg_temp":24.02},
+HTTP 200
+
+$ curl -H "X-API-Key: <benar>" "localhost:8001/stream/windows?limit=3"
+[{"room_id":"R101","window_start":"2026-12-03T03:07:00","n":5,"avg_temp":26.82,"min_temp":24.6,"max_temp":30.0},{"room_id":"R102","window_start":"2026-12-03T03:07:00","n":3,"avg_temp":24.8,"min_temp":23.2,"max_temp":26.1},{"room_id":"R103","window_start":"2026-12-03T03:07:00","n":2,"avg_temp":28.45,"min_temp":27.6,"max_temp":29.3}]
+HTTP 200

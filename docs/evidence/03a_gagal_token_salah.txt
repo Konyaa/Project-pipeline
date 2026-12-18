@@ -1,0 +1,5 @@
+[INFO   ] RUN_START    run fe351d98, mode=ok
+[ERROR  ] AUTH         AUTH_FAILED (401/403), tidak di-retry
+[ERROR  ] RUN_END      status=FAILED
+
+RUN GAGAL (lihat audit_log). Data valid sebelumnya tidak berubah.
