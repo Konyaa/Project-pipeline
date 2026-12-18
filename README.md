@@ -3,7 +3,7 @@
 Final Project *Pemrosesan dan Infrastruktur Data* (Teknik Komputer, FILKOM UB).
 Pipeline terintegrasi: **REST API + MQTT -> ETL/validasi -> warehouse (raw/processed) -> dashboard & REST API**, diorkestrasi Prefect, dengan monitoring, logging, dan penanganan kegagalan.
 
-![arsitektur](docs/architecture.png)
+![arsitektur](docs/architecture.jpeg)
 
 ## Studi kasus
 Kampus memiliki sensor suhu di beberapa ruang. Data datang dari dua jalur: **batch** (REST API historis berhalaman) dan **stream** (sensor via MQTT). Data sering kotor (duplikat, nilai kosong/ngawur, perangkat tak terdaftar/nonaktif, waktu rusak). Pipeline menghasilkan **rata-rata suhu per ruang** yang bersih dan dapat dipercaya, plus laporan kualitas data.
@@ -23,9 +23,9 @@ docs/                      arsitektur, skema data, skenario demo, bukti pengujia
 docker-compose.yml         seluruh layanan; mosquitto/ konfigurasi broker
 ```
 
-## Menjalankan dengan Docker (disarankan)
+## Menjalankan dengan Docker 
 ```bash
-cp .env.example .env          # lalu ISI nilai token/password (jangan commit .env)
+cp .env.example .env          
 docker compose up --build
 ```
 | Layanan | URL |
@@ -69,10 +69,6 @@ Mosquitto -> Amazon MQ/IoT Core (atau Kafka/MSK); SQLite -> PostgreSQL (RDS) unt
 ## Keterbatasan
 SQLite single-writer (cukup untuk skala tugas; ganti PostgreSQL bila beban naik), stream diproses single-consumer tanpa partisi, belum ada Prometheus/Grafana (metrik disimpan di tabel `run_metrics`/`stream_metrics` dan ditampilkan di dashboard).
 
-## Anggota & kontribusi
-| Nama | NIM | Kontribusi |
-|---|---|---|
-| (isi) | (isi) | (isi) |
 
 ## Referensi
 FastAPI, Prefect, Eclipse Mosquitto, paho-mqtt, Streamlit, pandas, SQLite (dokumentasi resmi masing-masing).
